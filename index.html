@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sanjana ✨</title>
+
+  <!-- Free Google Fonts for romantic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Ambient Layers -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Top Controls: Stage Progress & Sound Toggle -->
+  <header class="top-bar">
+    <div class="stage-progress" id="stage-indicator" aria-label="Surprise progress">
+      <span class="dot active" data-stage="1"></span>
+      <span class="dot" data-stage="2"></span>
+      <span class="dot" data-stage="3"></span>
+      <span class="dot" data-stage="4"></span>
+      <span class="dot" data-stage="5"></span>
+      <span class="dot" data-stage="6"></span>
+      <span class="dot" data-stage="7"></span>
+    </div>
+
+    <button id="sound-toggle" class="sound-btn" type="button" aria-label="Toggle background music">
+      <span id="sound-icon">🔇</span>
+      <span id="sound-label">Music Off</span>
+    </button>
+  </header>
+
+  <main class="app-container">
+    <!-- Decorative Floral Corners -->
+    <div class="floral-corner top-left" aria-hidden="true"></div>
+    <div class="floral-corner top-right" aria-hidden="true"></div>
+    <div class="floral-corner bottom-left" aria-hidden="true"></div>
+    <div class="floral-corner bottom-right" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         STAGE 1: WELCOME SCREEN
+    ====================================================== -->
+    <section id="stage-1" class="stage active" aria-labelledby="welcome-heading">
+      <div class="card floral-card">
+        <div class="ribbon-badge">A Special Gift</div>
+
+        <!-- Delicate Butterfly & Floral Accent -->
+        <div class="butterfly-accent" aria-hidden="true">🦋</div>
+
+        <p class="script-subtitle">For</p>
+        <h1 id="welcome-heading" class="recipient-name">SANJANA</h1>
+
+        <p class="welcome-message">
+          "I have created something special just for you...."
+        </p>
+
+        <!-- Interactive Gift Box SVG -->
+        <div class="gift-box-wrapper" id="gift-box" aria-hidden="true">
+          <svg class="gift-svg" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft glow -->
+            <circle cx="90" cy="95" r="72" fill="#FADADD" opacity="0.45" />
+            <!-- Box Base -->
+            <rect x="38" y="82" width="104" height="68" rx="10" fill="#F8BBD0" stroke="#8B3A62" stroke-width="2" />
+            <!-- Vertical Ribbon -->
+            <rect x="81" y="82" width="18" height="68" fill="#FFFFFF" opacity="0.9" />
+            <!-- Box Lid -->
+            <g class="gift-lid">
+              <rect x="30" y="60" width="120" height="26" rx="8" fill="#F48FB1" stroke="#8B3A62" stroke-width="2" />
+              <rect x="81" y="60" width="18" height="26" fill="#FFFFFF" opacity="0.95" />
+              <!-- Bow Loops -->
+              <path d="M90 60 C68 35, 42 42, 62 60 Z" fill="#FFFFFF" stroke="#8B3A62" stroke-width="2" />
+              <path d="M90 60 C112 35, 138 42, 118 60 Z" fill="#FFFFFF" stroke="#8B3A62" stroke-width="2" />
+              <circle cx="90" cy="59" r="7" fill="#D4AF37" stroke="#8B3A62" stroke-width="1.5" />
+            </g>
+            <!-- Sparkles -->
+            <text x="22" y="48" font-size="16" fill="#D4AF37">✦</text>
+            <text x="145" y="45" font-size="14" fill="#8B3A62">♡</text>
+            <text x="150" y="135" font-size="14" fill="#D4AF37">✦</text>
+          </svg>
+        </div>
+
+        <button id="btn-open-surprise" class="btn-primary pulse-glow" type="button">
+          Open Your Surprise ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 2: BIRTHDAY INTRODUCTION
+    ====================================================== -->
+    <section id="stage-2" class="stage" aria-labelledby="intro-heading">
+      <div class="card floral-card">
+        <div class="flower-divider" aria-hidden="true">🌸 ✦ 🌸</div>
+
+        <h2 id="intro-heading" class="intro-title">
+          Happy birthday to most beautiful person
+          <span class="highlight-script">PINKY</span>
+        </h2>
+
+        <p class="soft-note">
+          Every flower, sparkle, and word here was put together with you in mind.
+        </p>
+
+        <!-- Birthday Countdown (Target: 3rd December) -->
+        <div class="countdown-box">
+          <p class="countdown-label" id="countdown-status">Counting down to 3rd Dec ✨</p>
+          <div class="countdown-grid">
+            <div class="cd-item">
+              <span id="cd-days">00</span>
+              <small>Days</small>
+            </div>
+            <div class="cd-item">
+              <span id="cd-hours">00</span>
+              <small>Hours</small>
+            </div>
+            <div class="cd-item">
+              <span id="cd-mins">00</span>
+              <small>Mins</small>
+            </div>
+            <div class="cd-item">
+              <span id="cd-secs">00</span>
+              <small>Secs</small>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-to-cake" class="btn-primary" type="button">
+          Continue to Your Cake 🎂
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 3: BIRTHDAY CAKE (Pink Step Cake - Harry Potter Theme)
+    ====================================================== -->
+    <section id="stage-3" class="stage" aria-labelledby="cake-heading">
+      <div class="card floral-card">
+        <span class="ribbon-badge">Wizarding Birthday Edition</span>
+        <h2 id="cake-heading" class="section-title">Make a Magical Wish</h2>
+        <p class="cake-subtitle" id="cake-message">"turning hot every year" ✨</p>
+
+        <!-- Custom Pink Step Cake in Harry Potter Theme -->
+        <div class="cake-stage" id="hp-cake">
+          <div class="magical-sparkles" aria-hidden="true">
+            <span>✦</span><span>⚡</span><span>✦</span><span>★</span>
+          </div>
+
+          <svg class="cake-svg" viewBox="0 0 300 290" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cake Plate -->
+            <ellipse cx="150" cy="258" rx="122" ry="16" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2.5" />
+            <ellipse cx="150" cy="254" rx="108" ry="10" fill="#FADADD" opacity="0.6" />
+
+            <!-- Bottom Step Tier (Pink + Gold Trim) -->
+            <rect x="52" y="192" width="196" height="60" rx="12" fill="#F8BBD0" stroke="#8B3A62" stroke-width="2" />
+            <path d="M52 204 Q76 218 100 204 T148 204 T196 204 T248 204" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <rect x="52" y="242" width="196" height="6" rx="3" fill="#D4AF37" opacity="0.85" />
+            <!-- Gold Stars on Bottom Tier -->
+            <text x="72" y="232" font-size="13" fill="#D4AF37">★</text>
+            <text x="144" y="233" font-size="14" fill="#8B3A62">⚡</text>
+            <text x="215" y="232" font-size="13" fill="#D4AF37">★</text>
+
+            <!-- Middle Step Tier -->
+            <rect x="78" y="140" width="144" height="54" rx="10" fill="#FADADD" stroke="#8B3A62" stroke-width="2" />
+            <path d="M78 152 Q96 164 114 152 T150 152 T186 152 T222 152" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" />
+            <rect x="78" y="186" width="144" height="5" rx="2.5" fill="#D4AF37" opacity="0.85" />
+            <!-- Hogwarts-inspired Pastel Ribbon & Snitch Accent -->
+            <circle cx="150" cy="170" r="8" fill="#D4AF37" stroke="#8B3A62" stroke-width="1.2" />
+            <path d="M142 170 Q122 160 116 168 Q128 176 142 172 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1" />
+            <path d="M158 170 Q178 160 184 168 Q172 176 158 172 Z" fill="#FFFFFF" stroke="#D4AF37" stroke-width="1" />
+
+            <!-- Top Step Tier -->
+            <rect x="105" y="96" width="90" height="46" rx="10" fill="#F48FB1" stroke="#8B3A62" stroke-width="2" />
+            <path d="M105 106 Q120 117 135 106 T165 106 T195 106" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Cute Pink & Gold Wizard Hat Topper (left side of top tier) -->
+            <g transform="translate(114, 58)">
+              <ellipse cx="18" cy="36" rx="19" ry="5" fill="#8B3A62" stroke="#D4AF37" stroke-width="1.2" />
+              <path d="M6 35 L17 4 L29 35 Z" fill="#8B3A62" stroke="#D4AF37" stroke-width="1.2" />
+              <path d="M9 28 Q18 31 27 28" stroke="#D4AF37" stroke-width="2.5" fill="none" />
+              <text x="14" y="21" font-size="9" fill="#FADADD">✦</text>
+            </g>
+
+            <!-- 3 Magical Candles -->
+            <!-- Candle 1 -->
+            <g class="candle" transform="translate(142, 62)">
+              <rect x="0" y="10" width="8" height="25" rx="2" fill="#FFFFFF" stroke="#8B3A62" stroke-width="1.2" />
+              <line x1="0" y1="18" x2="8" y2="15" stroke="#F48FB1" stroke-width="2" />
+              <line x1="0" y1="26" x2="8" y2="23" stroke="#F48FB1" stroke-width="2" />
+              <line x1="4" y1="6" x2="4" y2="10" stroke="#8B3A62" stroke-width="1.2" />
+              <path class="flame hidden" d="M4 -8 C8 -2 8 6 4 7 C0 6 0 -2 4 -8 Z" fill="#FFD54F" />
+              <path class="flame inner hidden" d="M4 -3 C6 0 6 5 4 6 C2 5 2 0 4 -3 Z" fill="#FF8A65" />
+              <circle class="smoke hidden" cx="4" cy="-6" r="3" fill="#E0C3D0" />
+            </g>
+
+            <!-- Candle 2 -->
+            <g class="candle" transform="translate(160, 58)">
+              <rect x="0" y="10" width="8" height="29" rx="2" fill="#FADADD" stroke="#8B3A62" stroke-width="1.2" />
+              <line x1="0" y1="18" x2="8" y2="15" stroke="#D4AF37" stroke-width="2" />
+              <line x1="0" y1="27" x2="8" y2="24" stroke="#D4AF37" stroke-width="2" />
+              <line x1="4" y1="6" x2="4" y2="10" stroke="#8B3A62" stroke-width="1.2" />
+              <path class="flame hidden" d="M4 -8 C8 -2 8 6 4 7 C0 6 0 -2 4 -8 Z" fill="#FFD54F" />
+              <path class="flame inner hidden" d="M4 -3 C6 0 6 5 4 6 C2 5 2 0 4 -3 Z" fill="#FF8A65" />
+              <circle class="smoke hidden" cx="4" cy="-6" r="3" fill="#E0C3D0" />
+            </g>
+
+            <!-- Candle 3 -->
+            <g class="candle" transform="translate(178, 62)">
+              <rect x="0" y="10" width="8" height="25" rx="2" fill="#FFFFFF" stroke="#8B3A62" stroke-width="1.2" />
+              <line x1="0" y1="18" x2="8" y2="15" stroke="#F48FB1" stroke-width="2" />
+              <line x1="0" y1="26" x2="8" y2="23" stroke="#F48FB1" stroke-width="2" />
+              <line x1="4" y1="6" x2="4" y2="10" stroke="#8B3A62" stroke-width="1.2" />
+              <path class="flame hidden" d="M4 -8 C8 -2 8 6 4 7 C0 6 0 -2 4 -8 Z" fill="#FFD54F" />
+              <path class="flame inner hidden" d="M4 -3 C6 0 6 5 4 6 C2 5 2 0 4 -3 Z" fill="#FF8A65" />
+              <circle class="smoke hidden" cx="4" cy="-6" r="3" fill="#E0C3D0" />
+            </g>
+          </svg>
+        </div>
+
+        <div id="cake-wish-banner" class="wish-banner hidden">
+          ✨ Wish Made! May all the magic in the world find its way to you, Sanjana! ✨
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-light-candles" class="btn-primary" type="button">
+            Light the Candles 🪄
+          </button>
+          <button id="btn-blow-candles" class="btn-primary hidden" type="button">
+            Make a Wish & Blow Out Candles 🌬️
+          </button>
+          <button id="btn-to-reasons" class="btn-secondary hidden" type="button">
+            See 5 Reasons You're Loved 💖
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 4: REASONS I LOVE YOU (5 Reasons)
+    ====================================================== -->
+    <section id="stage-4" class="stage" aria-labelledby="reasons-heading">
+      <div class="card floral-card">
+        <span class="ribbon-badge">From My Heart</span>
+        <h2 id="reasons-heading" class="section-title">5 Reasons You Mean So Much</h2>
+        <p class="instruction-hint" id="reasons-counter">Tap the heart to reveal reason 1 of 5</p>
+
+        <!-- 5 Interactive Flower/Heart Indicators -->
+        <div class="reason-hearts-row" id="reason-hearts-row">
+          <button class="heart-trigger active-next" data-index="0" type="button" aria-label="Reveal reason 1">💗</button>
+          <button class="heart-trigger" data-index="1" type="button" aria-label="Reveal reason 2">🌸</button>
+          <button class="heart-trigger" data-index="2" type="button" aria-label="Reveal reason 3">💗</button>
+          <button class="heart-trigger" data-index="3" type="button" aria-label="Reveal reason 4">🌸</button>
+          <button class="heart-trigger" data-index="4" type="button" aria-label="Reveal reason 5">💗</button>
+        </div>
+
+        <!-- Reason Display Card -->
+        <div id="reason-card-display" class="reason-card">
+          <span class="reason-badge" id="reason-number">Tap a Heart Above</span>
+          <p id="reason-text" class="reason-text">
+            Each heart holds a quiet truth about why you're so special to me...
+          </p>
+        </div>
+
+        <div class="btn-group">
+          <button id="btn-tap-reason" class="btn-primary" type="button">
+            Tap the Heart 💗
+          </button>
+          <button id="btn-to-memories" class="btn-secondary hidden" type="button">
+            See Our Memories 📸
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 5: PHOTO MEMORIES
+    ====================================================== -->
+    <section id="stage-5" class="stage" aria-labelledby="memories-heading">
+      <div class="card floral-card">
+        <span class="ribbon-badge">Sweet Moments</span>
+        <h2 id="memories-heading" class="section-title">Photo Memories</h2>
+        <p class="instruction-hint">Click arrows or swipe through memories</p>
+
+        <div class="gallery-frame" id="gallery-swipe-area">
+          <div class="gallery-hearts-corner" aria-hidden="true">💕</div>
+          <div class="gallery-track" id="gallery-track">
+            <!-- Populated cleanly via script.js -->
+          </div>
+        </div>
+
+        <p class="gallery-caption" id="gallery-caption"></p>
+
+        <div class="gallery-controls">
+          <button id="btn-prev-photo" class="icon-circle-btn" type="button" aria-label="Previous photo">‹</button>
+          <div class="gallery-dots" id="gallery-dots"></div>
+          <button id="btn-next-photo" class="icon-circle-btn" type="button" aria-label="Next photo">›</button>
+        </div>
+
+        <button id="btn-to-letter" class="btn-primary" type="button">
+          Read Your Letter 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 6: PERSONAL BIRTHDAY LETTER
+    ====================================================== -->
+    <section id="stage-6" class="stage" aria-labelledby="letter-heading">
+      <div class="card floral-card letter-stage-card">
+        <span class="ribbon-badge">Just For You</span>
+        <h2 id="letter-heading" class="section-title">A Letter For Sanju</h2>
+        <p class="instruction-hint" id="envelope-hint">Tap the pink envelope to open your letter</p>
+
+        <!-- Interactive Pink Envelope -->
+        <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open birthday letter envelope">
+          <div id="envelope" class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <div class="wax-seal">❤</div>
+          </div>
+        </div>
+
+        <!-- Revealed Letter Stationery -->
+        <article id="letter-paper" class="letter-paper hidden" aria-live="polite">
+          <div class="letter-floral-header">🌸 ❦ 🌸</div>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-actions">
+            <button id="btn-skip-typing" class="btn-text hidden" type="button">Show full letter</button>
+            <button id="btn-to-final" class="btn-primary hidden" type="button">
+              Open Final Surprise ✨
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 7: FINAL BIRTHDAY SURPRISE
+    ====================================================== -->
+    <section id="stage-7" class="stage" aria-labelledby="final-heading">
+      <div class="card floral-card final-card">
+        <div class="flower-divider" aria-hidden="true">🌷 🌸 🌺 🌸 🌷</div>
+
+        <h2 id="final-heading" class="final-title">
+          Happy Birthday, Sanjana! 🎉
+        </h2>
+
+        <!-- Clearly Labeled Placeholder for Missing Final Message -->
+        <div class="final-message-box">
+          <p id="final-message-text">
+            [ENTER FINAL MESSAGE HERE — Replace this placeholder text in index.html with your personal closing birthday message.]
+          </p>
+        </div>
+
+        <!-- Clearly Labeled Placeholder for Additional Surprise -->
+        <div class="additional-surprise-wrapper">
+          <button id="btn-reveal-surprise" class="btn-primary" type="button">
+            Open Extra Surprise 🎁
+          </button>
+
+          <div id="special-surprise-box" class="special-surprise-box hidden">
+            <h3>✨ Your Special Surprise ✨</h3>
+            <p>
+              [DESCRIBE ANY SPECIAL SURPRISE HERE — e.g., a link to a custom playlist, a birthday wish voucher, dinner plans, or a secret message. Edit this in index.html.]
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-replay" class="btn-secondary" type="button">
+          Replay the Experience ↻
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
